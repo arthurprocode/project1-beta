@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Tavern Quest Board</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=MedievalSharp&family=Cinzel:wght@400;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Onboarding Screen -->
+    <div id="onboarding-screen" class="screen">
+        <div class="onboarding-container">
+            <div class="tavern-sign">
+                <h1>The Tavern<br>Quest Board</h1>
+            </div>
+            <p class="onboarding-text">Welcome, weary traveler! Every hero needs a name.<br>What shall the bards call you?</p>
+            <div class="onboarding-form">
+                <input type="text" id="adventurer-name-input" placeholder="Enter thy name..." maxlength="20" autocomplete="off">
+                <button id="begin-adventure-btn" class="btn-medieval">Begin Adventure</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="app" class="screen hidden">
+        <!-- Navigation -->
+        <nav class="tavern-nav">
+            <button class="nav-btn active" data-view="quest-board">
+                <span class="nav-icon">📜</span>
+                <span class="nav-label">Quest Board</span>
+            </button>
+            <button class="nav-btn" data-view="active-quest">
+                <span class="nav-icon">⚔️</span>
+                <span class="nav-label">Active Quest</span>
+            </button>
+            <button class="nav-btn" data-view="profile">
+                <span class="nav-icon">🛡️</span>
+                <span class="nav-label">Profile</span>
+            </button>
+            <button class="nav-btn" data-view="leaderboard">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">Leaderboard</span>
+            </button>
+        </nav>
+
+        <!-- Quest Board View -->
+        <div id="quest-board" class="view active">
+            <div class="view-header">
+                <h2>Quest Board</h2>
+                <p class="subtitle">Choose wisely, adventurer. New quests arrive at dawn.</p>
+            </div>
+            <div id="quest-cards" class="quest-cards">
+                <!-- Quest cards inserted by JS -->
+            </div>
+        </div>
+
+        <!-- Active Quest View -->
+        <div id="active-quest" class="view">
+            <div class="view-header">
+                <h2>Active Quest</h2>
+            </div>
+            <div id="no-active-quest" class="empty-state">
+                <p>You have no active quest.<br>Visit the Quest Board to accept a challenge!</p>
+            </div>
+            <div id="active-quest-details" class="hidden">
+                <div class="active-quest-card">
+                    <div class="quest-category-badge" id="aq-category"></div>
+                    <h3 id="aq-title"></h3>
+                    <p id="aq-description" class="quest-desc"></p>
+                    <div class="quest-meta">
+                        <span class="quest-difficulty" id="aq-difficulty"></span>
+                        <span class="quest-xp" id="aq-xp"></span>
+                    </div>
+                    <div class="timer-section">
+                        <div class="timer-label">Time Remaining</div>
+                        <div class="timer-display" id="aq-timer">--:--:--</div>
+                        <div class="timer-bar-container">
+                            <div class="timer-bar" id="aq-timer-bar"></div>
+                        </div>
+                    </div>
+                    <div class="quest-actions">
+                        <label class="btn-medieval btn-complete" id="upload-proof-btn">
+                            📷 Upload Proof & Complete
+                            <input type="file" id="proof-upload" accept="image/*" capture="environment" hidden>
+                        </label>
+                        <button class="btn-medieval btn-abandon" id="abandon-quest-btn">Abandon Quest</button>
+                    </div>
+                    <div id="proof-preview" class="proof-preview hidden">
+                        <img id="proof-image" alt="Quest proof">
+                        <button class="btn-medieval btn-confirm" id="confirm-complete-btn">⚔️ Claim Reward</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile View -->
+        <div id="profile" class="view">
+            <div class="view-header">
+                <h2>Adventurer Profile</h2>
+            </div>
+            <div class="profile-card">
+                <div class="profile-rank-icon" id="profile-rank-icon"></div>
+                <h3 id="profile-name"></h3>
+                <div class="profile-rank" id="profile-rank"></div>
+                <div class="xp-section">
+                    <div class="xp-label">
+                        <span>Level <span id="profile-level">1</span></span>
+                        <span><span id="profile-xp">0</span> / <span id="profile-xp-next">100</span> XP</span>
+                    </div>
+                    <div class="xp-bar-container">
+                        <div class="xp-bar" id="profile-xp-bar"></div>
+                    </div>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="stat-completed">0</div>
+                        <div class="stat-label">Quests Completed</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-total-xp">0</div>
+                        <div class="stat-label">Total XP</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="stat-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                </div>
+                <div class="quest-history">
+                    <h4>Completed Quests</h4>
+                    <div id="quest-history-list" class="quest-history-list">
+                        <p class="empty-history">No quests completed yet. Get out there!</p>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-actions">
+                <button class="btn-medieval btn-switch" id="switch-adventurer-btn">Switch Adventurer</button>
+                <button class="btn-medieval btn-new" id="new-adventurer-btn">New Adventurer</button>
+            </div>
+        </div>
+
+        <!-- Leaderboard View -->
+        <div id="leaderboard" class="view">
+            <div class="view-header">
+                <h2>Hall of Heroes</h2>
+                <p class="subtitle">The mightiest adventurers in the realm</p>
+            </div>
+            <div id="leaderboard-list" class="leaderboard-list">
+                <!-- Leaderboard rows inserted by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Quest Completion Celebration -->
+    <div id="celebration-overlay" class="celebration-overlay hidden">
+        <div class="celebration-content">
+            <div class="celebration-icon">⚔️</div>
+            <h2>Quest Complete!</h2>
+            <p id="celebration-xp">+0 XP</p>
+            <p id="celebration-rank-up" class="rank-up hidden">Rank Up! You are now a <span id="new-rank"></span>!</p>
+            <button class="btn-medieval" id="celebration-close-btn">Continue</button>
+        </div>
+    </div>
+
+    <!-- Switch Adventurer Modal -->
+    <div id="switch-modal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Choose Adventurer</h3>
+            <div id="adventurer-list" class="adventurer-list"></div>
+            <button class="btn-medieval btn-cancel" id="close-switch-modal">Cancel</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
